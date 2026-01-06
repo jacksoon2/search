@@ -11,6 +11,9 @@ eureka:
       defaultZone: ${EUREKA_URL_PROD}
 
 spring:
+  application:
+    name: chaekmate-search
+
   rabbitmq:
     host: ${RABBITMQ_HOST}
     port: 5672
@@ -35,6 +38,12 @@ spring:
       password: ${REDIS_PASSWORD}
       port: ${REDIS_PORT:6379}
       database: ${REDIS_RANGE:303}
+rabbitmq:
+  exchange:
+    name: cm-book-exchange
+  queues:
+    queue-names:  cm-book-2
+    routing-keys:  cm-book-key-2
 
 ollama:
   api:
@@ -44,6 +53,8 @@ rerank:
   api:
     url: ${RERANK_API_URL}
 
-logging:
-  level:
-    root: info
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
